@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LS Ad Agency</title>
+<style>
+/* -------------------- Global Styles -------------------- */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color: white;
+  overflow-x: hidden;
+}
+a { text-decoration: none; }
+
+/* -------------------- Buttons -------------------- */
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  background: gold;
+  color: black;
+  border-radius: 30px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+.center { text-align:center; }
+
+/* -------------------- Hero Section -------------------- */
+.hero {
+  height: 100vh;
+  text-align: center;
+  padding-top: 120px;
+  transition: opacity 0.5s;
+}
+.animate { animation: glow 2s infinite alternate; }
+@keyframes glow { from {text-shadow:0 0 10px gold;} to {text-shadow:0 0 30px gold;} }
+
+/* -------------------- Cards -------------------- */
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.card {
+  background:#111;
+  padding:30px;
+  border-radius:15px;
+  width:200px;
+  text-align:center;
+  transition:0.4s;
+  cursor: pointer;
+}
+.card:hover { transform: scale(1.1); }
+
+/* -------------------- Forms -------------------- */
+form {
+  max-width: 400px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+input, select {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+/* -------------------- Payment -------------------- */
+.payment img { width:200px; display:block; margin:auto; }
+
+/* -------------------- Tracking -------------------- */
+.tracking div {
+  background:#222;
+  margin:10px auto;
+  padding:15px;
+  width:300px;
+  border-radius:10px;
+}
+
+/* -------------------- Sections -------------------- */
+section { display: none; padding: 50px 0; }
+section.active { display: block; }
+footer { text-align:center; padding:20px; }
+</style>
+</head>
+<body>
+
+<!-- -------------------- Home -------------------- -->
+<section id="home" class="hero active">
+  <h1 class="animate">LS Ad Agency</h1>
+  <p>💰 Exclusive First Order Discount</p>
+  <p>📈 Scale Your Business up to 10× with Smart Ads</p>
+  <button class="btn" onclick="showPage('services')">View Services</button>
+</section>
+
+<!-- -------------------- Services -------------------- -->
+<section id="services">
+  <h2 class="center">Our Service Charges</h2>
+  <div class="cards">
+    <div class="card" onclick="showPage('order'); selectService('3 Days Setup - ₹399')">
+      <h3>3 Days Setup</h3><p>₹399</p>
+    </div>
+    <div class="card" onclick="showPage('order'); selectService('7 Days Setup - ₹599')">
+      <h3>7 Days Setup</h3><p>₹599</p>
+    </div>
+    <div class="card" onclick="showPage('order'); selectService('14 Days Setup - ₹999')">
+      <h3>14 Days Setup</h3><p>₹999</p>
+    </div>
+  </div>
+</section>
+
+<!-- -------------------- Order Form -------------------- -->
+<section id="order">
+  <h2 class="center">Place Order</h2>
+  <form id="orderForm">
+    <input type="text" placeholder="Full Name" required id="fullname">
+    <input type="text" placeholder="WhatsApp Number" required id="whatsapp">
+    <select id="service" required>
+      <option>Select Service</option>
+      <option>3 Days Setup - ₹399</option>
+      <option>7 Days Setup - ₹599</option>
+      <option>14 Days Setup - ₹999</option>
+    </select>
+    <label>
+      <input type="checkbox" required> I agree to Terms & Conditions and Refund Policy
+    </label>
+    <button type="submit" class="btn">Proceed to Payment</button>
+  </form>
+</section>
+
+<!-- -------------------- Payment -------------------- -->
+<section id="payment">
+  <h2 class="center">Scan & Pay</h2>
+  <div class="payment">
+    <img src="https://via.placeholder.com/200x200.png?text=QR+Code" alt="QR Code">
+    <p>After payment, save your Order Tracking ID</p>
+    <h3>Your Order ID: <span id="oid"></span></h3>
+    <button class="btn" onclick="showPage('tracking')">Track Order</button>
+  </div>
+</section>
+
+<!-- -------------------- Tracking -------------------- -->
+<section id="tracking">
+  <h2 class="center">Track Your Order</h2>
+  <input type="text" placeholder="Enter Order ID">
+  <div class="tracking">
+    <div>✅ WhatsApp Confirmation</div>
+    <div>🚀 Ads Running</div>
+    <div>📊 Leads Delivered</div>
+  </div>
+</section>
+
+<footer>
+  <p>📍 Ramganj Sultanpur Uttar Pradesh</p>
+  <a href="https://wa.me/918932006582">📞 WhatsApp: +91 8932006582</a>
+</footer>
+
+<script>
+/* -------------------- Page Navigation -------------------- */
+function showPage(pageId){
+  document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  if(pageId === 'payment'){
+    document.getElementById('oid').innerText = "LS" + Math.floor(Math.random()*100000);
+  }
+}
+
+/* -------------------- Service Selection -------------------- */
+function selectService(service){
+  document.getElementById('service').value = service;
+  showPage('order');
+}
+
+/* -------------------- Form Submit -------------------- */
+document.getElementById('orderForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  showPage('payment');
+});
+</script>
+
+</body>
+  </html>
